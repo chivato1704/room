@@ -10,7 +10,7 @@ if "inventory" not in st.session_state:
 st.title("80er Jahre Retro-Abenteuer")
 
 # Bild des Zimmers anzeigen
-st.image("illustration.png", caption="Dein 80er-Jahre-Kinderzimmer")
+st.image("illustration.png.JPG", caption="Dein 80er-Jahre-Kinderzimmer")
 
 # Sprach- und Eingabebereich
 user_input = st.text_input("Was möchtest du tun?")
