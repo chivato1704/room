@@ -41,4 +41,3 @@ if audio_value:
     
     audio_response = text_to_speech(response)
     st.audio(audio_response, format="audio/mp3")
-``` Lade die Datei wieder auf GitHub hoch.
