@@ -9,7 +9,7 @@ if "inventory" not in st.session_state:
     st.session_state.game_over = False
 
 st.title("80er Jahre Retro-Abenteuer")
-st.image("illustration.png", caption="Dein 80er-Jahre-Kinderzimmer")
+st.image("illustration.png.JPG", caption="Dein 80er-Jahre-Kinderzimmer")
 
 def text_to_speech(text):
     tts = gTTS(text=text, lang='de')
