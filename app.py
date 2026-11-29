@@ -11,7 +11,7 @@ st.title("80er Jahre Retro-Abenteuer")
 st.image("illustration.png.JPG", caption="Dein 80er-Jahre-Kinderzimmer")
 
 def text_to_speech(text):
-    tts = gTTS(text=text, lang='de')
+    tts = gTTS(text=text, lang="de")
     fp = BytesIO()
     tts.write_to_fp(fp)
     fp.seek(0)
@@ -26,7 +26,10 @@ def process_command(command):
     elif "bett" in cmd:
         return "Das Bett ist total ungemacht. Die Bettdecke ist völlig zerknüllt."
     else:
-        return "Das klappt leider nicht."
+        return None
+
+# Schnelle Aktion direkt auf das Bett
+bett_clicked = st.button("🛏️ Bett untersuchen")
 
 # Option 1: Texteingabe
 text_input = st.text_input("Befehl eintippen (z. B. Schrank, Schreibtisch, Bett):")
@@ -36,16 +39,20 @@ audio_value = st.audio_input("Oder Befehl einsprechen:")
 
 user_input = None
 
-if audio_value:
+if bett_clicked:
+    user_input = "bett"
+elif audio_value:
     st.write("Audio wird verarbeitet...")
-    # Platzhalter für die echte Spracherkennung (Speech-to-Text)
+    # Platzhalter für echte Spracherkennung (Speech-to-Text)
     user_input = "schrank"
 elif text_input:
     user_input = text_input
 
 if user_input:
     response = process_command(user_input)
-    st.write(response)
-    
-    audio_response = text_to_speech(response)
-    st.audio(audio_response, format="audio/mp3", autoplay=True)
+    if response:
+        st.write(response)
+        audio_response = text_to_speech(response)
+        st.audio(audio_response, format="audio/mp3", autoplay=True)
+    else:
+        st.write("Das klappt leider nicht.")
