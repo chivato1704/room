@@ -1,5 +1,4 @@
 import streamlit as st
-import random
 from gtts import gTTS
 from io import BytesIO
 
@@ -9,7 +8,7 @@ if "inventory" not in st.session_state:
     st.session_state.game_over = False
 
 st.title("80er Jahre Retro-Abenteuer")
-st.image("illustration.png.JPG", caption="Dein 80er-Jahre-Kinderzimmer")
+st.image("illustration.png", caption="Dein 80er-Jahre-Kinderzimmer")
 
 def text_to_speech(text):
     tts = gTTS(text=text, lang='de')
@@ -29,15 +28,24 @@ def process_command(command):
     else:
         return "Das klappt leider nicht."
 
-audio_value = st.audio_input("Sprich deinen Befehl: Was möchtest du tun?")
+# Option 1: Texteingabe
+text_input = st.text_input("Befehl eintippen (z. B. Schrank, Schreibtisch, Bett):")
+
+# Option 2: Optionale Spracheingabe
+audio_value = st.audio_input("Oder Befehl einsprechen:")
+
+user_input = None
 
 if audio_value:
-    st.audio(audio_value)
-    st.write("Verarbeite Audio...")
-    # Hier würde die echte Transkription stattfinden, behelfsweise simulieren wir Text
-    user_input = "schrank" 
+    st.write("Audio wird verarbeitet...")
+    # Platzhalter für die echte Spracherkennung (Speech-to-Text)
+    user_input = "schrank"
+elif text_input:
+    user_input = text_input
+
+if user_input:
     response = process_command(user_input)
     st.write(response)
     
     audio_response = text_to_speech(response)
-    st.audio(audio_response, format="audio/mp3")
+    st.audio(audio_response, format="audio/mp3", autoplay=True)
